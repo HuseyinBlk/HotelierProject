@@ -1,0 +1,99 @@
+@model CreateRoomViewModel
+
+@{
+    ViewData["Title"] = "Yeni Oda Ekle";
+}
+
+<div class="row page-titles mx-0 mb-4">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4>Yeni Oda Tanımlama</h4>
+            <p class="mb-0">Otel envanterine yeni bir oda tipi veya numarası ekleyin</p>
+        </div>
+    </div>
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <a asp-area="Admin" asp-controller="Room" asp-action="Index" class="btn btn-outline-secondary d-inline-flex align-items-center">
+            <i class="fa fa-arrow-left mr-2"></i> Listeye Dön
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title mb-4">Oda Detayları</h4>
+
+                <form asp-area="Admin" asp-controller="Room" asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label asp-for="RoomNumber" class="font-weight-bold text-dark">Oda Numarası</label>
+                            <input asp-for="RoomNumber" class="form-control" placeholder="Örn: 101, 204, Suite-A" autofocus />
+                            <span asp-validation-for="RoomNumber" class="text-danger small font-weight-bold"></span>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label asp-for="Title" class="font-weight-bold text-dark">Oda Başlığı / Türü</label>
+                            <input asp-for="Title" class="form-control" placeholder="Örn: Deluxe King Suite / Standart Oda" />
+                            <span asp-validation-for="Title" class="text-danger small font-weight-bold"></span>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label asp-for="Price" class="font-weight-bold text-dark">Gecelik Fiyat (₺)</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">₺</span>
+                                </div>
+                                <input asp-for="Price" type="number" class="form-control" placeholder="Örn: 2500" />
+                            </div>
+                            <span asp-validation-for="Price" class="text-danger small font-weight-bold"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label asp-for="BedCount" class="font-weight-bold text-dark">Yatak Sayısı</label>
+                            <input asp-for="BedCount" class="form-control" placeholder="Örn: 1 Çift Kişilik / 2 Tek Kişilik" />
+                            <span asp-validation-for="BedCount" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label asp-for="BathCount" class="font-weight-bold text-dark">Banyo Sayısı</label>
+                            <input asp-for="BathCount" class="form-control" placeholder="Örn: 1 Banyo / Jakuzili" />
+                            <span asp-validation-for="BathCount" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label asp-for="Wifi" class="font-weight-bold text-dark">İnternet Durumu</label>
+                            <input asp-for="Wifi" class="form-control" placeholder="Örn: Mevcut / Ücretsiz Wi-Fi" />
+                            <span asp-validation-for="Wifi" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="RoomCoverImage" class="font-weight-bold text-dark">Oda Kapak Resmi URL</label>
+                        <input asp-for="RoomCoverImage" class="form-control" placeholder="https://example.com/room.jpg veya dosya yolu" />
+                        <span asp-validation-for="RoomCoverImage" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Description" class="font-weight-bold text-dark">Açıklama</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Odanın manzarası, donanımları ve kuralları hakkında bilgi veriniz..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small font-weight-bold"></span>
+                    </div>
+
+                    <div class="form-group mt-4 mb-0 text-right">
+                        <a asp-area="Admin" asp-controller="Room" asp-action="Index" class="btn btn-light px-4 mr-2">Vazgeç</a>
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="fa fa-save mr-1"></i> Kaydet
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

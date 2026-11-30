@@ -1,0 +1,106 @@
+@model List<RoomViewModel>
+
+@{
+    ViewData["Title"] = "Oda Listesi";
+}
+
+<div class="row page-titles mx-0 mb-4">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4>Oda Yönetimi</h4>
+            <p class="mb-0">Otel bünyesindeki tüm odaların durum, fiyat ve özellik yönetimi</p>
+        </div>
+    </div>
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <a asp-area="Admin" asp-controller="Room" asp-action="Create" class="btn btn-primary d-inline-flex align-items-center">
+            Yeni Oda Ekle <span class="btn-icon-right"><i class="fa fa-bed"></i></span>
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col-xl-4 col-lg-6 col-md-6 mb-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                    <!-- Oda Görseli & Fiyat Rozeti -->
+                    <div class="position-relative" style="height: 200px; background-color: #f1f3f5;">
+                        @if (!string.IsNullOrEmpty(item.RoomCoverImage))
+                        {
+                            <img src="@item.RoomCoverImage" class="w-100 h-100" style="object-fit: cover;" alt="@item.Title" />
+                        }
+                        else
+                        {
+                            <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
+                                <i class="fa fa-image fa-3x"></i>
+                            </div>
+                        }
+                        <div class="position-absolute" style="top: 15px; left: 15px;">
+                            <span class="badge badge-primary px-3 py-2 font-weight-bold" style="font-size: 0.9rem;">
+                                Oda #@item.RoomNumber
+                            </span>
+                        </div>
+                        <div class="position-absolute" style="bottom: 15px; right: 15px;">
+                            <span class="badge badge-dark px-3 py-2 font-weight-bold" style="font-size: 1rem; opacity: 0.9;">
+                                ₺@item.Price <small class="text-white">/ Gece</small>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="card-title text-dark font-weight-bold mb-2">@item.Title</h5>
+                            <p class="card-text text-muted mb-3" style="font-size: 0.9rem;">
+                                @(item.Description.Length > 90 ? item.Description.Substring(0, 90) + "..." : item.Description)
+                            </p>
+
+                            <!-- Oda İçi Donanım Rozetleri -->
+                            <div class="d-flex justify-content-between py-2 px-3 bg-light rounded mb-3 text-center">
+                                <div>
+                                    <i class="fa fa-bed text-primary mr-1"></i>
+                                    <span class="small font-weight-bold">@item.BedCount Yatak</span>
+                                </div>
+                                <div>
+                                    <i class="fa fa-bath text-info mr-1"></i>
+                                    <span class="small font-weight-bold">@item.BathCount Banyo</span>
+                                </div>
+                                <div>
+                                    <i class="fa fa-wifi text-success mr-1"></i>
+                                    <span class="small font-weight-bold">@item.Wifi</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aksiyon Butonları -->
+                        <div class="d-flex justify-content-between pt-3 border-top mt-auto">
+                            <a asp-area="Admin" asp-controller="Room" asp-action="Edit" asp-route-id="@item.Id" 
+                               class="btn btn-outline-info btn-sm px-3 d-inline-flex align-items-center">
+                                <i class="fa fa-pencil mr-1"></i> Düzenle
+                            </a>
+
+                            <form asp-area="Admin" asp-controller="Room" asp-action="Delete" asp-route-id="@item.Id" 
+                                  method="post" onsubmit="return confirm('Bu odayı silmek istediğinize emin misiniz?');" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-danger btn-sm px-3 d-inline-flex align-items-center">
+                                    <i class="fa fa-trash mr-1"></i> Sil
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-info text-center py-4">
+                <i class="fa fa-info-circle fa-2x mb-2"></i>
+                <h5>Henüz kayıtlı bir oda bulunmuyor.</h5>
+                <p class="mb-0">Yeni bir oda tanımlamak için sağ üstteki butonu kullanabilirsiniz.</p>
+            </div>
+        </div>
+    }
+</div>

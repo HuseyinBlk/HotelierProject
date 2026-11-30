@@ -3,7 +3,7 @@ using HotelierProject.WebUI.Services.Abstract;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelierProject.WebUI.Areas.Admin.Controllers;
-
+[Area("Admin")]
 public class RoomController(IRoomApiService apiService) : Controller
 {
     public async Task<IActionResult> Index()

@@ -1,9 +1,42 @@
 <div class="nk-sidebar">           
     <div class="nk-nav-scroll">
         <ul class="metismenu" id="menu">
+            <li class="nav-label">Otel Yönetimi</li>
+            
             <li>
-                <a href="widgets.html" aria-expanded="false">
-                    <i class="icon-badge menu-icon"></i><span class="nav-text">Widget</span>
+                <a asp-area="Admin" asp-controller="Staff" asp-action="Index" aria-expanded="false">
+                    <i class="fa fa-users menu-icon"></i><span class="nav-text">Personeller</span>
+                </a>
+            </li>
+
+            <li>
+                <a asp-area="Admin" asp-controller="Room" asp-action="Index" aria-expanded="false">
+                    <i class="fa fa-bed menu-icon"></i><span class="nav-text">Odalar</span>
+                </a>
+            </li>
+
+            <li>
+                <a asp-area="Admin" asp-controller="Service" asp-action="Index" aria-expanded="false">
+                    <i class="fa fa-bell menu-icon"></i><span class="nav-text">Hizmetlerimiz</span>
+                </a>
+            </li>
+
+            <li>
+                <a asp-area="Admin" asp-controller="Testimonial" asp-action="Index" aria-expanded="false">
+                    <i class="fa fa-comments menu-icon"></i><span class="nav-text">Misafir Yorumları</span>
+                </a>
+            </li>
+
+            <li>
+                <a asp-area="Admin" asp-controller="Subscribe" asp-action="Index" aria-expanded="false">
+                    <i class="fa fa-envelope menu-icon"></i><span class="nav-text">Bülten Aboneleri</span>
+                </a>
+            </li>
+
+            <li class="nav-label">Web Sitesi</li>
+            <li>
+                <a href="/" target="_blank" aria-expanded="false">
+                    <i class="fa fa-globe menu-icon"></i><span class="nav-text">Siteye Git</span>
                 </a>
             </li>
         </ul>

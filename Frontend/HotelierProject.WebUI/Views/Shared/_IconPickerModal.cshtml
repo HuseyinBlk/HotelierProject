@@ -1,0 +1,91 @@
+<!-- İkon Seçim Modalı -->
+<div class="modal fade" id="iconPickerModal" tabindex="-1" role="dialog" aria-labelledby="iconPickerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header">
+                <h5 class="modal-title font-weight-bold" id="iconPickerModalLabel">
+                    <i class="fa fa-icons mr-2 text-primary"></i> Otel Hizmet İkonu Seçici
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body p-4">
+                <!-- Arama Kutusu -->
+                <div class="form-group mb-4">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-search"></i></span>
+                        </div>
+                        <input type="text" id="iconSearchInput" class="form-control" placeholder="İkon ara (örn: wifi, car, bed, coffee, heart, tv)..." autofocus />
+                    </div>
+                </div>
+
+                <!-- İkon Izgarası -->
+                <div class="row text-center" id="iconGrid" style="max-height: 400px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Otel, Tatil ve Genel Hizmetler İçin Kapsamlı FontAwesome İkon Listesi
+        const hotelIcons = [
+            "wifi", "coffee", "cutlery", "glass", "beer", "car", "taxi", "bus", "plane",
+            "bed", "bath", "shower", "snowflake-o", "television", "shield", "lock", "key",
+            "heartbeat", "medkit", "ambulance", "bell", "bell-o", "clock-o", "calendar",
+            "paw", "bicycle", "motorcycle", "gamepad", "umbrella", "sun-o", "camera",
+            "phone", "envelope", "globe", "map-marker", "credit-card", "money", "bank",
+            "music", "headphones", "film", "video-camera", "shopping-cart", "shopping-bag",
+            "gift", "star", "star-o", "trophy", "thumbs-up", "smile-o", "user", "users",
+            "child", "male", "female", "wheelchair", "briefcase", "newspaper-o", "book",
+            "pencil", "laptop", "desktop", "print", "trash", "recycle", "fire", "bolt",
+            "tint", "leaf", "tree", "anchor", "life-ring", "compass", "map", "flag",
+            "bookmark", "tag", "tags", "barcode", "qrcode", "ticket", "cogs", "wrench"
+        ];
+
+        const grid = document.getElementById("iconGrid");
+        const searchInput = document.getElementById("iconSearchInput");
+
+        // İkonları Izgaraya Bas
+        function renderIcons(icons) {
+            if (icons.length === 0) {
+                grid.innerHTML = `<div class="col-12 text-center text-muted py-4"><i class="fa fa-info-circle mr-1"></i> Aradığınız kriterde ikon bulunamadı.</div>`;
+                return;
+            }
+
+            grid.innerHTML = icons.map(name => `
+                <div class="col-3 col-md-2 mb-3 icon-card" style="cursor: pointer;" onclick="selectIcon('fa fa-${name}')">
+                    <div class="p-2 border rounded text-center bg-light h-100 d-flex flex-column align-items-center justify-content-center shadow-sm">
+                        <i class="fa fa-${name} fa-2x mb-2 text-primary"></i>
+                        <span class="small text-truncate w-100 d-block text-dark font-weight-bold" style="font-size: 11px;">
+                            ${name}
+                        </span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // İlk Yükleme
+        renderIcons(hotelIcons);
+
+        // Canlı Arama Filtresi
+        searchInput.addEventListener("input", function () {
+            const query = this.value.toLowerCase().trim();
+            const filtered = hotelIcons.filter(name => name.includes(query));
+            renderIcons(filtered);
+        });
+    });
+
+    // İkon Seçildiğinde Çalışan Fonksiyon
+    function selectIcon(iconClass) {
+        const input = document.getElementById("ServiceIcon");
+        const preview = document.getElementById("icon-preview");
+
+        if (input) input.value = iconClass;
+        if (preview) preview.className = iconClass;
+
+        $('#iconPickerModal').modal('hide');
+    }
+</script>

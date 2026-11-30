@@ -1,0 +1,99 @@
+@model List<TestimonialViewModel>
+
+@{
+    ViewData["Title"] = "Misafir Yorumları";
+}
+
+<div class="row page-titles mx-0 mb-4">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4>Misafir Yorumları & Referanslar</h4>
+            <p class="mb-0">Otelde konaklayan misafirlerin web sitesinde yayınlanacak referansları</p>
+        </div>
+    </div>
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <a asp-area="Admin" asp-controller="Testimonial" asp-action="Create" class="btn btn-primary d-inline-flex align-items-center">
+            Yeni Yorum Ekle <span class="btn-icon-right"><i class="fa fa-commenting-o"></i></span>
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col-xl-4 col-lg-6 col-md-6 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <!-- Üst Yıldızlar & Alıntı İkonu -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="text-warning">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <i class="fa fa-quote-right text-light fa-2x"></i>
+                            </div>
+
+                            <!-- Yorum Metni -->
+                            <p class="card-text text-muted font-italic mb-4" style="line-height: 1.6;">
+                                "@item.Description"
+                            </p>
+                        </div>
+
+                        <div>
+                            <!-- Misafir Profili -->
+                            <div class="media align-items-center pt-3 border-top mb-3">
+                                @if (!string.IsNullOrEmpty(item.ProfilImage))
+                                {
+                                    <img src="@item.ProfilImage" class="mr-3 rounded-circle border shadow-sm" width="55" height="55" style="object-fit: cover;" alt="@item.FullName" />
+                                }
+                                else
+                                {
+                                    <div class="mr-3 rounded-circle bg-light d-flex align-items-center justify-content-center text-secondary border shadow-sm" 
+                                         style="width: 55px; height: 55px; min-width: 55px;">
+                                        <i class="fa fa-user fa-lg text-muted"></i>
+                                    </div>
+                                }
+                                <div class="media-body">
+                                    <h6 class="mb-0 text-dark font-weight-bold">@item.FullName</h6>
+                                    <small class="text-muted">@item.Title</small>
+                                </div>
+                            </div>
+
+                            <!-- Aksiyon Butonları -->
+                            <div class="d-flex justify-content-between pt-2 border-top">
+                                <a asp-area="Admin" asp-controller="Testimonial" asp-action="Edit" asp-route-id="@item.Id" 
+                                   class="btn btn-outline-info btn-sm px-3 d-inline-flex align-items-center">
+                                    <i class="fa fa-pencil mr-1"></i> Düzenle
+                                </a>
+
+                                <form asp-area="Admin" asp-controller="Testimonial" asp-action="Delete" asp-route-id="@item.Id" 
+                                      method="post" onsubmit="return confirm('Bu yorumu silmek istediğinize emin misiniz?');" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm px-3 d-inline-flex align-items-center">
+                                        <i class="fa fa-trash mr-1"></i> Sil
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-info text-center py-4">
+                <i class="fa fa-info-circle fa-2x mb-2"></i>
+                <h5>Henüz kayıtlı bir misafir yorumu bulunmuyor.</h5>
+                <p class="mb-0">Yeni bir referans eklemek için sağ üstteki butonu kullanabilirsiniz.</p>
+            </div>
+        </div>
+    }
+</div>
