@@ -1,4 +1,4 @@
-namespace HotelierProject.WebApi.Etensions;
+namespace HotelierProject.WebApi.Extensions;
 
 public static class CorsServiceExtensions
 {

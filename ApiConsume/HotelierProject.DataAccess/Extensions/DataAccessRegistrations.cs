@@ -3,6 +3,8 @@ using HotelierProject.DataAccess.Concrete;
 using HotelierProject.DataAccess.EntityFramework;
 using HotelierProject.DataAccess.Interceptors;
 using HotelierProject.DataAccess.UnitOfWork;
+using HotelierProject.Entity.Concrete;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

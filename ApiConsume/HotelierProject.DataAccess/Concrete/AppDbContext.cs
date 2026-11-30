@@ -1,10 +1,11 @@
 using HotelierProject.DataAccess.Extensions;
 using HotelierProject.Entity.Concrete;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace HotelierProject.DataAccess.Concrete;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbContext<AppUser,AppRole,int>(options)
 {
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)

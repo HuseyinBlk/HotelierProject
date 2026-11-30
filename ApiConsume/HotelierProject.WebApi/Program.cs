@@ -3,7 +3,7 @@ using FluentValidation.AspNetCore;
 using HotelierProject.Business.Extensions;
 using HotelierProject.Business.Validators.RoomValidators;
 using HotelierProject.DataAccess.Extensions;
-using HotelierProject.WebApi.Etensions;
+using HotelierProject.WebApi.Extensions;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,6 +20,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddDataAccessServices(builder.Configuration);
 builder.Services.AddBusinessServices();
 builder.Services.AddCustomCors();
+builder.Services.AddIdentityServices(builder.Configuration);
 
 var app = builder.Build();
 
@@ -32,6 +33,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseCors(CorsServiceExtensions.DefaultCorsPolicy);
+app.UseAuthentication(); 
 app.UseAuthorization();
 app.MapControllers();
 
