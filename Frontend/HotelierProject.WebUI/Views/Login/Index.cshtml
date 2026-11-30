@@ -1,0 +1,75 @@
+@model LoginViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html class="h-100" lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Hotelier - Admin Giriş</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="~/adminweb/images/favicon.png">
+    <link href="~/adminweb/css/style.css" rel="stylesheet">
+</head>
+
+<body class="h-100">
+    <div id="preloader">
+        <div class="loader">
+            <svg class="circular" viewBox="25 25 50 50">
+                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="login-form-bg h-100">
+        <div class="container h-100">
+            <div class="row justify-content-center h-100">
+                <div class="col-xl-6">
+                    <div class="form-input-content">
+                        <div class="card login-form mb-0">
+                            <div class="card-body pt-5">
+                                <div class="text-center mb-4">
+                                    <h3 class="font-weight-bold text-primary">HOTELIER</h3>
+                                    <p class="text-muted">Yönetim Paneli Girişi</p>
+                                </div>
+
+                                <form class="mt-4 mb-4 login-input" method="post" asp-controller="Login" asp-action="Index">
+                                    @Html.AntiForgeryToken()
+                                    
+                                    <div asp-validation-summary="ModelOnly" class="alert alert-danger font-weight-bold py-2 small"></div>
+
+                                    <div class="form-group">
+                                        <label class="font-weight-bold text-dark">Kullanıcı Adı veya E-posta</label>
+                                        <input asp-for="Username" type="text" class="form-control" placeholder="Kullanıcı adınızı veya e-postanızı giriniz" required>
+                                        <span asp-validation-for="Username" class="text-danger small font-weight-bold"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="font-weight-bold text-dark">Şifre</label>
+                                        <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" required>
+                                        <span asp-validation-for="Password" class="text-danger small font-weight-bold"></span>
+                                    </div>
+
+                                    <button type="submit" class="btn login-form__btn submit w-100 font-weight-bold">Giriş Yap</button>
+                                </form>
+
+                                <p class="mt-4 login-form__footer text-center">
+                                    Hesabınız yok mu? <a asp-controller="Register" asp-action="Index" class="text-primary font-weight-bold">Hemen Kayıt Olun</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/adminweb/plugins/common/common.min.js"></script>
+    <script src="~/adminweb/js/custom.min.js"></script>
+    <script src="~/adminweb/js/settings.js"></script>
+    <script src="~/adminweb/js/gleek.js"></script>
+    <script src="~/adminweb/js/styleSwitcher.js"></script>
+</body>
+</html>
