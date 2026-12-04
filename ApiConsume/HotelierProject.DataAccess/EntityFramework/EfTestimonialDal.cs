@@ -4,7 +4,7 @@ using HotelierProject.Entity.Concrete;
 
 namespace HotelierProject.DataAccess.EntityFramework;
 
-public class EfTestimonialDal : GenericRepository<Testimonial>, ITestimonialDal
+public class EfTestimonialDal : GenericDal<Testimonial>, ITestimonialDal
 {
     public EfTestimonialDal(AppDbContext context) : base(context)
     {

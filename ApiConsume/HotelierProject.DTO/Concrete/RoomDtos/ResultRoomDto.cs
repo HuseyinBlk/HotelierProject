@@ -4,7 +4,6 @@ namespace HotelierProject.DTO.Concrete.RoomDtos;
 
 public class ResultRoomDto : IBaseDto
 {
-    public int Id { get; set; }
     public string RoomNumber { get; set; }
     public string RoomCoverImage { get; set; }
     public int Price { get; set; }

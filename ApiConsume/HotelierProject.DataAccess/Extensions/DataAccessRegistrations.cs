@@ -25,7 +25,7 @@ public static class DataAccessRegistrations
 
         services.AddScoped<IUnitOfWork, HotelierProject.DataAccess.UnitOfWork.UnitOfWork>();
 
-        services.AddScoped(typeof(IGenericDal<>), typeof(GenericRepository<>));
+        services.AddScoped(typeof(IGenericDal<>), typeof(GenericDal<>));
 
         // Scrutor: Sonu Dal veya Repository ile biten sınıfları otomatik kaydet
         services.Scan(scan => scan

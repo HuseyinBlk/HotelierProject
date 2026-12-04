@@ -20,5 +20,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
     public DbSet<Staff> Staffs { get; set; }
     public DbSet<Subscribe> Subscribes { get; set; }
     public DbSet<Testimonial> Testimonials { get; set; }
+    public DbSet<About>  AboutUses { get; set; }
     
 }

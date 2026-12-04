@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HotelierProject.DataAccess.EntityFramework;
 
-public class GenericRepository<TEntity>(AppDbContext context) : IGenericDal<TEntity> where TEntity : BaseEntity
+public class GenericDal<TEntity>(AppDbContext context) : IGenericDal<TEntity> where TEntity : BaseEntity
 {
     public async Task InsertAsync(TEntity entity)
     {

@@ -1,0 +1,42 @@
+@model dynamic
+
+@{
+    ViewBag.Title = "Layout";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    @await Component.InvokeAsync("DefaultLayoutHeadComponent")
+</head>
+
+<body>
+    <div class="container-xxl bg-white p-0">
+        <!-- Spinner Start -->
+        @await Component.InvokeAsync("DefaultLayoutSpinnerComponent")
+        <!-- Spinner End -->
+
+        <!-- Header Start -->
+        @await Component.InvokeAsync("DefaultLayoutHeaderComponent")
+        <!-- Header End -->
+
+        @RenderBody()
+        
+        <!-- Newsletter Start -->
+        @await Component.InvokeAsync("DefaultLayoutNewsletterComponent")
+        <!-- Newsletter End -->
+        
+        <!-- Footer Start -->
+        @await Component.InvokeAsync("DefaultLayoutFooterComponent")
+        <!-- Footer End -->
+        
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    @await Component.InvokeAsync("DefaultLayoutScriptsComponent")
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>
